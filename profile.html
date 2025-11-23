@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - TravelMosaic</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="profile-page">
+    <!-- Header (same as index.html) -->
+    <header id="header">
+        <div class="container">
+            <div class="header-container">
+                <nav class="nav-left">
+                    <ul>
+                        <li><a href="index.html#destinations">Destinations</a></li>
+                        <li><a href="index.html#experiences">Experiences</a></li>
+                    </ul>
+                </nav>
+                <div class="logo">
+                    <a href="index.html">Travel<span>Mosaic</span></a>
+                </div>
+                <div class="nav-right">
+                    <nav>
+                        <ul>
+                            <li><a href="index.html#about">About</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <div class="auth-buttons" id="authButtons">
+                        <!-- Will be populated by auth.js -->
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Content -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-header">
+                <h1>My Profile</h1>
+                <p>Manage your account, bookings, and trips</p>
+            </div>
+
+            <div class="profile-content">
+                <!-- User Details -->
+                <div class="profile-card" id="userDetailsCard">
+                    <div class="profile-card-header">
+                        <h2>Personal Information</h2>
+                        <button class="btn-edit" onclick="toggleEditMode()">Edit</button>
+                    </div>
+                    <div class="profile-card-body">
+                        <form id="userDetailsForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" id="profileFirstName" name="firstName" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" id="profileLastName" name="lastName" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profileEmail" name="email" readonly style="background: #f5f5f5; cursor: not-allowed;">
+                                <small style="color: #666; font-size: 12px; display: block; margin-top: 5px;">Email cannot be changed</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profilePhone" name="phone" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea id="profileAddress" name="address" rows="3" readonly></textarea>
+                            </div>
+                            <div class="form-actions" style="display: none;" id="formActions">
+                                <button type="button" class="btn-secondary" onclick="cancelEdit()">Cancel</button>
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- My Bookings & Trips -->
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h2>My Bookings & Trips</h2>
+                    </div>
+                    <div class="profile-card-body">
+                        <div class="bookings-tabs">
+                            <button class="tab-btn active" data-tab="bookings">Package Bookings</button>
+                            <button class="tab-btn" data-tab="trips">Custom Trips</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <!-- Package Bookings -->
+                            <div class="tab-pane active" id="bookingsTab">
+                                <div class="bookings-list" id="bookingsList">
+                                    <!-- Bookings will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Custom Trips -->
+                            <div class="tab-pane" id="tripsTab">
+                                <div class="trips-list" id="tripsList">
+                                    <!-- Custom trips will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content auth-modal">
+            <button class="auth-close-btn">&times;</button>
+            <div class="auth-header">
+                <h2>Complete Payment</h2>
+                <p>Secure payment for your booking</p>
+            </div>
+            <form class="auth-form" id="paymentForm">
+                <input type="hidden" id="paymentBookingId">
+                <input type="hidden" id="paymentAmount">
+                
+                <div class="form-group">
+                    <label>Payment Amount</label>
+                    <div class="payment-amount" id="paymentAmountDisplay">₹0</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod" class="form-control" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="CreditCard">Credit Card</option>
+                        <option value="DebitCard">Debit Card</option>
+                        <option value="UPI">UPI</option>
+                        <option value="NetBanking">Net Banking</option>
+                    </select>
+                </div>
+                
+                <div id="cardDetails" style="display: none;">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="cardExpiry" class="form-control" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" id="cardCvv" class="form-control" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" id="cardName" class="form-control" placeholder="John Doe">
+                    </div>
+                </div>
+                
+                <div id="upiDetails" style="display: none;">
+                    <div class="form-group">
+                        <label>UPI ID</label>
+                        <input type="text" id="upiId" class="form-control" placeholder="yourname@upi">
+                    </div>
+                </div>
+                
+                <button type="submit" class="auth-btn">Pay Now</button>
+            </form>
+        </div>
+    </div>
+    <!-- Feedback Modal -->
+<div class="modal" id="feedbackModal">
+    <div class="modal-content auth-modal">
+        <button class="auth-close-btn">&times;</button>
+        <div class="auth-header">
+            <h2>Share Your Experience</h2>
+            <p>We'd love to hear about your booking experience</p>
+        </div>
+        <form class="auth-form" id="feedbackForm">
+            <input type="hidden" id="feedbackBookingId">
+            
+            <div class="form-group">
+                <label>Your Comments</label>
+                <textarea id="feedbackComments" name="comments" class="form-control" placeholder="Tell us about your experience, suggestions, or any issues you faced..." rows="5" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Would you recommend TravelMosaic to others?</label>
+                <div class="recommend-options">
+                    <label class="radio-option">
+                        <input type="radio" name="recommend" value="yes" required>
+                        <span class="radio-checkmark"></span>
+                        Yes, definitely!
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="recommend" value="maybe">
+                        <span class="radio-checkmark"></span>
+                        Maybe
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="recommend" value="no">
+                        <span class="radio-checkmark"></span>
+                        Probably not
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="auth-btn">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelMosaic - Curated Travel Experiences</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-container">
+                <!-- Left Navigation -->
+                <nav class="nav-left">
+                    <ul>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#experiences">Experiences</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Centered Logo -->
+                <div class="logo">
+                    <a href="#home">Travel<span>Mosaic</span></a>
+                </div>
+
+                <!-- Right Navigation & Auth -->
+                <div class="nav-right">
+                    <nav>
+                        <ul>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <div class="auth-buttons">
+                        <button class="btn-login" id="loginBtn">Login</button>
+                        <button class="btn-register" id="registerBtn">Register</button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span>Curated</span>
+                    <span>Travel</span>
+                    <span>Experiences</span>
+                </h1>
+                <p class="hero-subtitle">Discover handcrafted journeys and create bespoke adventures with TravelMosaic</p>
+                <div class="hero-buttons">
+                    <a href="#destinations" class="btn-primary">Explore Destinations</a>
+                    <a href="#custom-trip" class="btn-secondary">Create Custom Trip</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- Featured Destinations Section -->
+<section class="destinations" id="destinations">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Destinations</h2>
+            <p>Handpicked journeys to the world's most extraordinary places</p>
+        </div>
+        
+        <!-- Featured destinations grid (shows 8 packages) -->
+        <div class="destinations-grid" id="featuredDestinations">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+        
+        <!-- View All button -->
+        <div class="view-all-container">
+            <a href="all-destinations.html" class="btn-outline">View All Destinations</a>
+        </div>
+    </div>
+</section>
+
+    <!-- Experiences Section -->
+    <section class="experiences" id="experiences">
+        <div class="container">
+            <div class="section-header">
+                <h2>Unique Experiences</h2>
+                <p>Curated activities and bespoke adventures tailored to your preferences</p>
+            </div>
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-number">01</div>
+                    <h3>Adventure Sports</h3>
+                    <p>Trekking, river rafting, and mountain adventures in the Himalayas</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-number">02</div>
+                    <h3>Cultural Immersion</h3>
+                    <p>Authentic local experiences and heritage site explorations</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-number">03</div>
+                    <h3>Luxury Retreats</h3>
+                    <p>Premium accommodations and exclusive service experiences</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-number">04</div>
+                    <h3>Beach Getaways</h3>
+                    <p>Secluded beaches and coastal adventures</p>
+                </div>
+            </div>
+        </div>
+    </section>
+       <!-- Why TravelMosaic Section -->
+    <section class="why-travelmosaic">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why TravelMosaic</h2>
+                <p>Discover what makes our approach to travel exceptional</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card" data-reason="1">
+                    <div class="why-number">01</div>
+                    <h3>Bespoke Itineraries</h3>
+                    <p>Every journey is meticulously crafted to match your unique preferences</p>
+                    <span class="why-learn-more">Learn more →</span>
+                </div>
+                <div class="why-card" data-reason="2">
+                    <div class="why-number">02</div>
+                    <h3>Local Expertise</h3>
+                    <p>Authentic experiences beyond tourist trails</p>
+                    <span class="why-learn-more">Learn more →</span>
+                </div>
+                <div class="why-card" data-reason="3">
+                    <div class="why-number">03</div>
+                    <h3>Seamless Planning</h3>
+                    <p>Stress-free experience from start to finish</p>
+                    <span class="why-learn-more">Learn more →</span>
+                </div>
+            </div>
+            <div class="why-view-all">
+                <a href="#why-details" class="btn-outline">View All Reasons</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Details Overlay -->
+    <div class="why-details-overlay" id="why-details">
+        <div class="why-details-container">
+            <button class="why-close-btn">&times;</button>
+            <div class="why-details-content">
+                <div class="why-details-header">
+                    <h2>Why TravelMosaic</h2>
+                    <p>Five pillars of our exceptional service</p>
+                </div>
+                
+                <div class="why-details-list">
+                    <div class="why-detail-item">
+                        <div class="detail-number">01</div>
+                        <div class="detail-content">
+                            <h3>Bespoke Itineraries</h3>
+                            <p>Every journey we create is meticulously crafted to match your unique preferences, interests, and travel style. We spend time understanding your desires to design experiences that resonate personally with you.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="why-detail-item">
+                        <div class="detail-number">02</div>
+                        <div class="detail-content">
+                            <h3>Local Expertise</h3>
+                            <p>Our extensive network of local guides and experts ensures you experience destinations authentically. We take you beyond tourist trails to discover hidden gems and genuine cultural interactions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="why-detail-item">
+                        <div class="detail-number">03</div>
+                        <div class="detail-content">
+                            <h3>Seamless Planning</h3>
+                            <p>From flights and accommodations to activities and transfers, we handle every detail for a completely stress-free experience. Our meticulous planning ensures everything works in perfect harmony.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="why-detail-item">
+                        <div class="detail-number">04</div>
+                        <div class="detail-content">
+                            <h3>Exclusive Access</h3>
+                            <p>Gain entry to experiences unavailable to the general public. From private venue access to special events and hidden locations, we open doors that remain closed to ordinary travelers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="why-detail-item">
+                        <div class="detail-number">05</div>
+                        <div class="detail-content">
+                            <h3>24/7 Support</h3>
+                            <p>Round-the-clock assistance ensures peace of mind throughout your entire journey. Wherever you are in the world, our team is always available to help with any situation that arises.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Get Inspired Section -->
+    <section class="get-inspired">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get Inspired</h2>
+                <p>Discover stories from our travelers and find your next adventure</p>
+            </div>
+            <div class="inspiration-grid">
+                <div class="inspiration-card">
+                    <div class="inspiration-image">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Mountain Adventures">
+                    </div>
+                    <div class="inspiration-content">
+                        <h3>Himalayan Treks</h3>
+                        <p>Discover the most breathtaking mountain trails</p>
+                    </div>
+                </div>
+                <div class="inspiration-card">
+                    <div class="inspiration-image">
+                        <img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Beach Getaways">
+                    </div>
+                    <div class="inspiration-content">
+                        <h3>Tropical Escapes</h3>
+                        <p>Find serenity in secluded beach destinations</p>
+                    </div>
+                </div>
+                <div class="inspiration-card">
+                    <div class="inspiration-image">
+                        <img src="https://images.unsplash.com/photo-1690313186501-445a6367d7e7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aW5kaWFuJTIwaGVyaXRhZ2V8ZW58MHx8MHx8fDA%3D" alt="Cultural Journeys">
+                    </div>
+                    <div class="inspiration-content">
+                        <h3>Cultural Immersions</h3>
+                        <p>Deep dive into local traditions and heritage</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Custom Trip Section -->
+    <!-- Custom Trip Section -->
+<section class="custom-trip" id="custom-trip">
+    <div class="container">
+        <div class="custom-trip-content">
+            <div class="custom-trip-text">
+                <h2>Create Your Custom Trip</h2>
+                <p>Tell us your travel preferences, budget, and dreams. Our experts will craft a personalized itinerary just for you.</p>
+                <ul class="features-list">
+                    <li>✓ Personalized itinerary planning</li>
+                    <li>✓ Budget customization</li>
+                    <li>✓ Activity preferences</li>
+                    <li>✓ Flexible dates</li>
+                </ul>
+                <a href="#contact" class="btn-primary">Start Planning</a>
+            </div>
+            <div class="custom-trip-form">
+                <form id="customTripForm">
+                    <div class="form-group">
+                        <input type="text" id="destination" class="form-control" placeholder="Preferred Destination" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="date" id="startDate" class="form-control" placeholder="Start Date" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="endDate" class="form-control" placeholder="End Date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="budget" class="form-control" placeholder="Budget (₹)" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="travelers" class="form-control" placeholder="Number of Travelers" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="travelStyle" class="form-control" required>
+                            <option value="">Select Travel Style</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Relaxation">Relaxation</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Luxury">Luxury</option>
+                            <option value="Budget">Budget</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="preferences" class="form-control" placeholder="Special Preferences, Activities & Requirements" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Create My Trip</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About TravelMosaic</h2>
+                    <p>TravelMosaic is a premier travel management system that bridges the gap between adventurous travelers and exceptional travel experiences. We combine technology with personalized service to create unforgettable journeys.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="number">500+</span>
+                            <span class="label">Curated Packages</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">10K+</span>
+                            <span class="label">Happy Travelers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">50+</span>
+                            <span class="label">Destinations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">Travel<span>Mosaic</span></div>
+                    <p>Curated travel experiences for the modern explorer.</p>
+                    
+                    <!-- Newsletter in Footer -->
+                    <div class="footer-newsletter">
+                        <h4>Sign Up for Our Newsletter</h4>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Enter your email" required>
+                            <button type="submit">→</button>
+                        </form>
+                    </div>
+
+                    <!-- Social Media Icons -->
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#experiences">Experiences</a></li>
+                        <li><a href="#custom-trip">Custom Trips</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact" id="contactLink">Contact</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#booking">Booking Help</a></li>
+                        <li><a href="#why-details">Why TravelMosaic</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#press">Press</a></li>
+                        <li><a href="#terms">Terms</a></li>
+                        <li><a href="#privacy">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TravelMosaic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+        <!-- Login Modal -->
+    <!-- Login Modal -->
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-content auth-modal">
+        <button class="auth-close-btn">&times;</button>
+        <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Choose how you want to sign in</p>
+        </div>
+        
+        <!-- Login Type Selection -->
+        <div class="login-type-selector">
+            <div class="login-type-buttons">
+                <button type="button" class="login-type-btn active" data-type="customer">
+                    <i class="fas fa-user"></i>
+                    Customer Login
+                </button>
+                <button type="button" class="login-type-btn" data-type="admin">
+                    <i class="fas fa-cog"></i>
+                    Admin Login
+                </button>
+            </div>
+        </div>
+
+        <!-- Customer Login Form -->
+        <form class="auth-form" id="customerLoginForm">
+            <div class="form-group">
+                <input type="email" id="loginEmail" class="form-control" placeholder="Email address" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="loginPassword" class="form-control" placeholder="Password" required>
+            </div>
+            <div class="form-options">
+                <label class="checkbox">
+                    <input type="checkbox" id="rememberMe">
+                    <span class="checkmark"></span>
+                    Remember me
+                </label>
+                <a href="#forgot" class="forgot-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="auth-btn">Sign In as Customer</button>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form class="auth-form" id="adminLoginForm" style="display: none;">
+            <div class="form-group">
+                <input type="email" id="adminEmail" class="form-control" placeholder="Admin Email" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="adminPassword" class="form-control" placeholder="Admin Password" required>
+            </div>
+            <div class="form-options">
+                <label class="checkbox">
+                    <input type="checkbox" id="adminRemember">
+                    <span class="checkmark"></span>
+                    Remember me
+                </label>
+            </div>
+            <button type="submit" class="auth-btn">Sign In as Admin</button>
+        </form>
+
+        <div class="auth-divider">
+            <span>or</span>
+        </div>
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="#register" class="auth-switch">Create one</a></p>
+        </div>
+    </div>
+</div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content auth-modal">
+            <button class="auth-close-btn">&times;</button>
+            <div class="auth-header">
+                <h2>Join TravelMosaic</h2>
+                <p>Create your account to start your journey</p>
+            </div>
+            <form class="auth-form" id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="registerFirstName" class="form-control" placeholder="First name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="registerLastName" class="form-control" placeholder="Last name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="registerEmail" class="form-control" placeholder="Email address" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="registerPhone" class="form-control" placeholder="Phone number" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="registerAddress" class="form-control" placeholder="Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerPassword" class="form-control" placeholder="Create password" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Confirm password" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="newsletter" checked>
+                        <span class="checkmark"></span>
+                        Subscribe to newsletter
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#terms" class="text-link">Terms</a> and <a href="#privacy" class="text-link">Privacy Policy</a>
+                    </label>
+                </div>
+                <button type="submit" class="auth-btn">Create Account</button>
+            </form>
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="#login" class="auth-switch">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotModal">
+        <div class="modal-content auth-modal">
+            <button class="auth-close-btn">&times;</button>
+            <div class="auth-header">
+                <h2>Reset Password</h2>
+                <p>Enter your email to receive a reset link</p>
+            </div>
+            <form class="auth-form" id="forgotForm">
+                <div class="form-group">
+                    <input type="email" id="forgotEmail" class="form-control" placeholder="Email address" required>
+                </div>
+                <button type="submit" class="auth-btn">Send Reset Link</button>
+            </form>
+            <div class="auth-footer">
+                <p>Remember your password? <a href="#login" class="auth-switch">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="js/destinations.js"></script>
+    <script src="js/custom-trip.js"></script>
+<script>
+    // In your custom trip form handler, update the fetch call:
+// In index.html - update the custom trip form handler
+    // In your custom trip form handler, replace the entire function with:
+    let isSubmitting = false;
+    
+    document.getElementById('customTripForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        if (isSubmitting) {
+            console.log('Already submitting, please wait...');
+            return;
+        }
+        
+        isSubmitting = true;
+        
+        try {
+            const userData = JSON.parse(localStorage.getItem('travelmosaic_user'));
+            const formData = {
+                destination: document.getElementById('destination').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                budget: document.getElementById('budget').value,
+                travelers: document.getElementById('travelers').value,
+                travelStyle: document.getElementById('travelStyle').value,
+                preferences: document.getElementById('preferences').value,
+                userId: userData?.id || 0
+            };
+
+            const response = await fetch('api/save-custom-trip.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            console.log('Custom trip result:', result);
+            
+            if (result.success) {
+                alert('✅ ' + result.message);
+                this.reset();
+            } else {
+                alert('❌ ' + result.error);
+            }
+        } catch (error) {
+            alert('❌ Network error. Please try again.');
+        } finally {
+            isSubmitting = false;
+        }
+    });
+</script></script>
+</body>
+</html>

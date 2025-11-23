@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Packages - TravelMosaic Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Use the same styles as admin-dashboard */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap');
+        
+        :root {
+            --primary-color: #000000;
+            --accent-color: #c8a951;
+            --text-color: #333333;
+            --light-text: #666666;
+            --background: #ffffff;
+            --light-bg: #f8f8f8;
+            --border-color: #e5e5e5;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--text-color);
+            line-height: 1.6;
+            background: var(--light-bg);
+        }
+
+        .container { width: 90%; max-width: 1400px; margin: 0 auto; }
+
+        /* Admin Header */
+        .admin-header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.95); padding: 20px 0;
+            backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-nav { display: flex; justify-content: space-between; align-items: center; }
+
+        .admin-logo { font-size: 18px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; }
+        .admin-logo span { color: var(--accent-color); }
+
+        .admin-actions { display: flex; gap: 20px; align-items: center; }
+
+        .logout-btn, .btn-primary, .btn-outline {
+            background: var(--accent-color); color: var(--primary-color); border: none;
+            padding: 10px 25px; cursor: pointer; font-size: 11px; letter-spacing: 1px;
+            text-transform: uppercase; transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-outline { background: transparent; border: 1px solid var(--primary-color); color: var(--primary-color); }
+        .btn-primary:hover, .logout-btn:hover { background: var(--primary-color); color: white; transform: translateY(-2px); }
+        .btn-outline:hover { background: var(--primary-color); color: white; }
+
+        /* Main Content */
+        .admin-content { padding: 120px 0 80px; min-height: 100vh; }
+
+        .page-header { text-align: center; margin-bottom: 60px; }
+        .page-header h1 { font-size: 36px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; }
+        .page-header p { font-size: 14px; font-weight: 300; letter-spacing: 1px; color: var(--light-text); }
+
+        /* Packages Grid */
+        .packages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; margin-bottom: 60px; }
+
+        .package-card {
+            background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease; position: relative;
+        }
+
+        .package-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .package-image { height: 200px; background: var(--light-bg); position: relative; overflow: hidden; }
+        .package-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        .package-actions {
+            position: absolute; top: 15px; right: 15px; display: flex; gap: 10px;
+        }
+
+        .action-btn {
+            width: 35px; height: 35px; border: none; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; transition: all 0.3s ease; background: rgba(255,255,255,0.9);
+        }
+
+        .edit-btn { color: #007bff; }
+        .delete-btn { color: #dc3545; }
+        .action-btn:hover { transform: scale(1.1); background: white; }
+
+        .package-content { padding: 25px; }
+
+        .package-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; color: var(--primary-color); }
+        .package-destination { color: var(--accent-color); font-size: 14px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .package-description { color: var(--light-text); font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+        .package-price { font-size: 20px; font-weight: 500; color: var(--accent-color); margin-bottom: 15px; }
+
+        .package-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--light-text); }
+
+        /* Add Package Button */
+        .add-package-btn {
+            position: fixed; bottom: 40px; right: 40px; width: 60px; height: 60px; border-radius: 50%;
+            background: var(--accent-color); color: var(--primary-color); border: none; cursor: pointer;
+            font-size: 24px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .add-package-btn:hover { transform: scale(1.1); background: var(--primary-color); color: white; }
+
+        /* Modal Styles */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; }
+        .modal-content { background: white; margin: 50px auto; padding: 40px; border-radius: 8px; max-width: 600px; position: relative; }
+        .close-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; font-family: 'Montserrat', sans-serif; }
+        textarea.form-control { min-height: 100px; resize: vertical; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        /* Loading States */
+        .loading { text-align: center; padding: 60px 20px; color: var(--light-text); }
+        .error-message { background: rgba(220, 53, 69, 0.1); border: 1px solid rgba(220, 53, 69, 0.3); color: #dc3545; padding: 20px; border-radius: 5px; margin-bottom: 30px; text-align: center; }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-nav">
+                <div class="admin-logo">
+                    Travel<span>Mosaic</span> Admin
+                </div>
+                <div class="admin-actions">
+                    <a href="admin-dashboard.html" class="btn-outline">Back to Dashboard</a>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="admin-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Manage Packages</h1>
+                <p>Add, edit, or delete travel packages from your database</p>
+            </div>
+
+            <!-- Error Display -->
+            <div id="errorDisplay" style="display: none;"></div>
+
+            <!-- Packages Grid -->
+            <div class="packages-grid" id="packagesGrid">
+                <div class="loading">Loading packages...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Package Button -->
+    <button class="add-package-btn" onclick="openPackageModal()">
+        <i class="fas fa-plus"></i>
+    </button>
+<!-- Package Modal (for Add/Edit) -->
+<div class="modal" id="packageModal">
+    <div class="modal-content" style="max-width: 800px;">
+        <button class="close-btn" onclick="closePackageModal()">&times;</button>
+        <h2 id="modalTitle">Add New Package</h2>
+        
+        <form id="packageForm">
+            <input type="hidden" id="packageId">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Package Name *</label>
+                    <input type="text" id="packageName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Destination *</label>
+                    <input type="text" id="packageDestination" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Price (₹) *</label>
+                    <input type="number" id="packagePrice" class="form-control" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Duration (days) *</label>
+                    <input type="number" id="packageDuration" class="form-control" min="1" required>
+                </div>
+            </div>
+
+            <!-- Package Details Section -->
+            <div class="package-details-section" style="margin: 25px 0; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                <h3 style="margin-bottom: 20px; font-size: 18px; color: var(--primary-color);">Package Features & Inclusions</h3>
+                
+                <div id="packageDetailsContainer">
+                    <!-- Dynamic details will be added here -->
+                </div>
+                
+                <button type="button" class="btn-outline" onclick="addPackageDetail()" style="margin-top: 15px;">
+                    <i class="fas fa-plus"></i> Add Feature
+                </button>
+            </div>
+
+            <div class="form-actions" style="display: flex; gap: 15px; margin-top: 30px;">
+                <button type="button" class="btn-outline" onclick="closePackageModal()">Cancel</button>
+                <button type="submit" class="btn-primary">Save Package</button>
+            </div>
+        </form>
+    </div>
+</div>
+    <script>
+        // Authentication check
+        document.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('travelmosaic_user');
+            const isAdmin = localStorage.getItem('travelmosaic_admin');
+            
+            if (!userData || isAdmin !== 'true') {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            loadPackages();
+        });
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        // Package Management Functions
+        let packages = [];
+
+        async function loadPackages() {
+            try {
+                const response = await fetch('api/get-packages.php');
+                const result = await response.json();
+                
+                if (result.success) {
+                    packages = result.packages;
+                    displayPackages();
+                } else {
+                    showError('Failed to load packages: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error loading packages:', error);
+                showError('Failed to load packages. Using sample data.');
+                // Fallback to sample data
+                packages = getSamplePackages();
+                displayPackages();
+            }
+        }
+
+        function displayPackages() {
+    const grid = document.getElementById('packagesGrid');
+    
+    if (packages.length === 0) {
+        grid.innerHTML = '<div class="loading">No packages found. Add your first package!</div>';
+        return;
+    }
+
+    grid.innerHTML = packages.map(pkg => `
+        <div class="package-card">
+            <div class="package-image">
+                <img src="${getPackageImage(pkg.PackageID, pkg.Destination)}" alt="${pkg.Name}">
+                <div class="package-actions">
+                    <button class="action-btn delete-btn" onclick="deletePackage(${pkg.PackageID})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="package-content">
+                <h3 class="package-title">${pkg.Name}</h3>
+                <div class="package-destination">${pkg.Destination}</div>
+                <div class="package-features" style="margin: 10px 0;">
+                    ${pkg.details && pkg.details.length > 0 ? 
+                        pkg.details.slice(0, 3).map(detail => 
+                            `<div style="font-size: 12px; color: #666; margin: 5px 0;">• ${detail.Description}</div>`
+                        ).join('') : 
+                        '<div style="font-size: 12px; color: #999;">No features added</div>'
+                    }
+                    ${pkg.details && pkg.details.length > 3 ? 
+                        `<div style="font-size: 11px; color: var(--accent-color);">+${pkg.details.length - 3} more features</div>` : 
+                        ''
+                    }
+                </div>
+                <div class="package-price">₹${parseInt(pkg.Price).toLocaleString()}</div>
+                <div class="package-meta">
+                    <span>${pkg.Duration} days</span>
+                    <span>${pkg.details ? pkg.details.length + ' features' : 'No features'}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+        function openPackageModal(packageId = null) {
+    const modal = document.getElementById('packageModal');
+    const title = document.getElementById('modalTitle');
+    const form = document.getElementById('packageForm');
+    
+    // Initialize package details
+    initializePackageDetails();
+    
+    if (packageId) {
+        // Edit mode
+        title.textContent = 'Edit Package';
+        const pkg = packages.find(p => p.PackageID == packageId);
+        if (pkg) {
+            document.getElementById('packageId').value = pkg.PackageID;
+            document.getElementById('packageName').value = pkg.Name;
+            document.getElementById('packageDestination').value = pkg.Destination;
+            document.getElementById('packagePrice').value = pkg.Price;
+            document.getElementById('packageDuration').value = pkg.Duration;
+            
+            // Load package details if they exist
+            if (pkg.details && pkg.details.length > 0) {
+                // Clear default detail
+                document.getElementById('packageDetailsContainer').innerHTML = '';
+                packageDetailsCount = 0;
+                
+                // Add existing details
+                pkg.details.forEach(detail => {
+                    addPackageDetail(detail.Type, detail.Description, detail.Price);
+                });
+            }
+        }
+    } else {
+        // Add mode
+        title.textContent = 'Add New Package';
+        form.reset();
+        document.getElementById('packageId').value = '';
+    }
+    
+    modal.style.display = 'block';
+}
+
+        function closePackageModal() {
+            document.getElementById('packageModal').style.display = 'none';
+        }
+
+        async function savePackage(formData) {
+            try {
+                const response = await fetch('api/save-package.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    closePackageModal();
+                    loadPackages(); // Reload the packages
+                    showMessage('Package saved successfully!', 'success');
+                } else {
+                    showError('Failed to save package: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error saving package:', error);
+                showError('Failed to save package. Please try again.');
+            }
+        }
+
+        async function deletePackage(packageId) {
+            if (!confirm('Are you sure you want to delete this package?')) return;
+            
+            try {
+                const response = await fetch('api/delete-package.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ packageId: packageId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    loadPackages(); // Reload the packages
+                    showMessage('Package deleted successfully!', 'success');
+                } else {
+                    showError('Failed to delete package: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error deleting package:', error);
+                showError('Failed to delete package. Please try again.');
+            }
+        }
+
+        // Form submission
+        // In the form submission handler
+// Form submission
+document.getElementById('packageForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const packageDetails = [];
+    const detailElements = document.querySelectorAll('.package-detail-item');
+    
+    detailElements.forEach(element => {
+        const type = element.querySelector('.detail-type').value;
+        const description = element.querySelector('.detail-description').value;
+        const price = element.querySelector('.detail-price').value || 0;
+        
+        if (description.trim()) { // Only add if description is not empty
+            packageDetails.push({
+                type: type || 'General',
+                description: description,
+                price: parseFloat(price)
+            });
+        }
+    });
+    
+    const formData = {
+        packageId: document.getElementById('packageId').value,
+        name: document.getElementById('packageName').value,
+        destination: document.getElementById('packageDestination').value,
+        price: document.getElementById('packagePrice').value,
+        duration: document.getElementById('packageDuration').value,
+        packageDetails: packageDetails
+    };
+    
+    savePackage(formData);
+});
+        function editPackage(packageId) {
+            openPackageModal(packageId);
+        }
+
+        // Utility functions
+        function showError(message) {
+            const errorDiv = document.getElementById('errorDisplay');
+            errorDiv.innerHTML = `<div class="error-message">${message}</div>`;
+            errorDiv.style.display = 'block';
+        }
+
+        function showMessage(message, type) {
+            alert(message); // You can replace this with a better notification system
+        }
+
+        function getSamplePackages() {
+            return [
+                {
+                    PackageID: 1,
+                    Name: "Goa Beach Paradise",
+                    Destination: "Goa",
+                    Price: 12250,
+                    Duration: 5,
+                    Description: "Relax on beautiful beaches and enjoy water sports",
+                    ImageURL: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    Category: "Beach",
+                    Status: "Active"
+                },
+                // ... continuing from the previous code
+
+                {
+                    PackageID: 2,
+                    Name: "Kashmir Valley Tour", 
+                    Destination: "Kashmir",
+                    Price: 14175,
+                    Duration: 7,
+                    Description: "Explore the beautiful valleys and lakes of Kashmir",
+                    ImageURL: "https://images.unsplash.com/photo-1594736797933-d0ffd5d5d7f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    Category: "Adventure",
+                    Status: "Active"
+                }
+            ];
+        }
+        // Add this function to your existing JavaScript
+function getPackageImage(packageId, destination) {
+    const images = {
+        1: 'https://plus.unsplash.com/premium_photo-1661878942694-6adaa2ce8175?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWFuYWxpfGVufDB8fDB8fHww',
+        2: 'https://images.unsplash.com/photo-1714381638889-63f8c626d85c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGRhbGhvdXNpZXxlbnwwfHwwfHx8MA%3D%3D', 
+        3: 'https://images.unsplash.com/photo-1706468630738-b0ded0c5fc25?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bmFpbml0YWx8ZW58MHx8MHx8fDA%3D',
+        4: 'https://images.unsplash.com/photo-1643269478488-e95ccb92a5ce?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGppbSUyMGNvcmJldHR8ZW58MHx8MHx8fDA%3D',
+        5: 'https://images.unsplash.com/photo-1616368309964-3a686de13b4d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGFncmF8ZW58MHx8MHx8fDA%3D',
+        6: 'https://images.unsplash.com/photo-1524228529766-4d7fe5dc55ca?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGphaXB1cnxlbnwwfHwwfHx8MA%3D%3D',
+        7: 'https://images.unsplash.com/photo-1583234832873-0731d7a4c70a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGdpciUyMGFoZW1kYWJhZHxlbnwwfHwwfHx8MA%3D%3D',
+        8: 'https://plus.unsplash.com/premium_photo-1691030925115-a053aaacc7a1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c29tbmF0aCUyMHRlbXBsZXxlbnwwfHwwfHx8MA%3D%3D',
+        9: 'https://plus.unsplash.com/premium_photo-1676285069083-62cc059bc602?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWhlbWRhYmFkfGVufDB8fDB8fHww',
+        10: 'https://images.unsplash.com/photo-1582972236019-ea4af5ffe587?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Z29hfGVufDB8fDB8fHww',
+        11: 'https://plus.unsplash.com/premium_photo-1676488642824-c166f99a6768?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Z29rYXJuYXxlbnwwfHwwfHx8MA%3D%3D',
+        12: 'https://images.unsplash.com/photo-1653924962856-c9d9579f02f0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y29jaGluJTIwbXVubmFyfGVufDB8fDB8fHww', 
+        13: 'https://images.unsplash.com/photo-1573043712293-2eb70e9e36ea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8a2FueWFrdW1hcml8ZW58MHx8MHx8fDA%3D',
+        14: 'https://images.unsplash.com/photo-1724134078325-a789f691b0f1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG15c29yZSUyMGNvb3JnfGVufDB8fDB8fHww',
+        15: 'https://images.unsplash.com/photo-1592051290693-c0f2bb382b5d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fG1hbmdhbG9yZXxlbnwwfHwwfHx8MA%3D%3D',
+        16: 'https://plus.unsplash.com/premium_photo-1715952446458-187c271accdf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cGF0dGFkYWthbHxlbnwwfHwwfHx8MA%3D%3D',
+        17: 'https://plus.unsplash.com/premium_photo-1661962944134-45f9a031cd5e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bnVicmElMjB2YWxsZXl8ZW58MHx8MHx8fDA%3D',
+        18: 'https://images.unsplash.com/photo-1667400006865-e8c0f9513fc8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c3JpbmFnYXIlMjBndWxhbXJnfGVufDB8fDB8fHww',
+        19: 'https://images.unsplash.com/photo-1649147313351-c86537fda0eb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2VkYXJuYXRofGVufDB8fDB8fHww',
+        20: 'https://images.unsplash.com/photo-1642774667024-e9e2f37914d2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YW1hcm5hdGh8ZW58MHx8MHx8fDA%3D',
+        21: 'https://images.unsplash.com/photo-1711283085126-d0cc54edbfb5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dmFpc2hubyUyMGRldml8ZW58MHx8MHx8fDA%3D',
+        22: 'https://images.unsplash.com/photo-1716573260891-23ad993e8833?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHJpc2hpa2VzaHxlbnwwfHwwfHx8MA%3D%3D', 
+        23: 'https://plus.unsplash.com/premium_photo-1661962740957-ccd5130e194e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fG11c3Nvb3JpZXxlbnwwfHwwfHx8MA%3D%3D',
+        24: 'https://plus.unsplash.com/premium_photo-1697730412085-6f10bddf58c7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Z2FuZ3Rva3xlbnwwfHwwfHx8MA%3D%3D',
+        25: 'https://images.unsplash.com/photo-1574313884751-84fd8b20c919?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8a2FtYWtoeWF8ZW58MHx8MHx8fDA%3D',
+        26: 'https://plus.unsplash.com/premium_photo-1677048147210-115117c6aea2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8a29uYXJrJTIwcHVyaXxlbnwwfHwwfHx8MA%3D%3D',
+        27: 'https://plus.unsplash.com/premium_photo-1697729933655-7429371661de?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aG93cmFoJTIwYnJpZGdlfGVufDB8fDB8fHww',
+        28: 'https://plus.unsplash.com/premium_photo-1678693021499-c6c5111bbc74?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8a2FsaW1wb25nfGVufDB8fDB8fHww',
+        29: 'https://images.unsplash.com/photo-1592202178023-2dbb4527b7b2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2VyYWxhfGVufDB8fDB8fHww',
+        30: 'https://images.unsplash.com/photo-1592202178023-2dbb4527b7b2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2VyYWxhfGVufDB8fDB8fHww',
+        31 : 'https://images.unsplash.com/photo-1597735881932-d9664c9bbcea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2VyYWxhfGVufDB8fDB8fHww',
+    32 : 'https://images.unsplash.com/photo-1664378615002-539311e76bc0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2FsaWN1dHxlbnwwfHwwfHx8MA%3D%3D', 
+    33 : 'URhttps://images.unsplash.com/photo-1669573896031-2ddc21223d6b?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3DL_FOR_PACKAGE_3',
+    34 : 'https://images.unsplash.com/photo-1592202178023-2dbb4527b006?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8aGFub2l8ZW58MHx8MHx8fDA%3D',
+    35 : 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?q=80&w=1050&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    36 : 'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=683&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    37 : 'https://images.unsplash.com/photo-1503917988258-f87a78e3c995?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    38 : 'https://images.unsplash.com/photo-1650747812735-2be5308dda3b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGhpbXB1fGVufDB8fDB8fHww',
+    39 : 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8QXVzdHJhbGlhJTIwJTIwU3lkbmV5fGVufDB8fDB8fHww',
+    40 : 'https://images.unsplash.com/photo-1755376498823-8ce2e3e7e16d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fFVTQSUyMC0lMjBOZXclMjBZb3JrfGVufDB8fDB8fHww',
+    41 : 'https://images.unsplash.com/photo-1508964942454-1a56651d54ac?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8U2luZ2Fwb3JlfGVufDB8fDB8fHww',
+    42 : 'https://images.unsplash.com/photo-1589260097587-942004ad2b3d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fEt1YWxhJTIwTHVtcHVyfGVufDB8fDB8fHww', 
+    43 : 'https://images.unsplash.com/photo-1680157336651-28a331c83149?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8SGFub2klMjAlMkMlMjBoYW5nbG9uZyUyMGJheXxlbnwwfHwwfHx8MA%3D%3D',
+    44 : 'https://images.unsplash.com/photo-1683822091493-2d4ece3c950f?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    45 : 'https://images.unsplash.com/photo-1546412414-e1885259563a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8ZHViYWl8ZW58MHx8MHx8fDA%3D',
+    46 : 'https://images.unsplash.com/photo-1582574643306-d00ea3f7d49b?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    47 : 'https://images.unsplash.com/photo-1643793406586-3cb025c0572a?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    48 : 'https://images.unsplash.com/photo-1578922746465-3a80a228f223?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bWFsZGl2ZXN8ZW58MHx8MHx8fDA%3D',
+    49 : 'https://images.unsplash.com/photo-1686634664616-be12017d2b4c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cG9raGFyYXxlbnwwfHwwfHx8MA%3D%3D',
+    50 : 'https://images.unsplash.com/photo-1733111248500-fe2ff4d3ccff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHRoaW1wdXxlbnwwfHwwfHx8MA%3D%3D',
+    51 : 'https://images.unsplash.com/photo-1589291432463-fbddbfd10bbd?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    'default' : 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
+    };
+    
+    // First, check if we have a specific image for this Package ID
+    if (images[packageId]) {
+        return images[packageId];
+    }
+    
+    // If no specific image for this ID, return default
+    return images['default'];
+}
+// Package Details Management
+let packageDetailsCount = 0;
+
+function addPackageDetail(type = '', description = '', price = 0) {
+    packageDetailsCount++;
+    const container = document.getElementById('packageDetailsContainer');
+    
+    const detailHtml = `
+        <div class="package-detail-item" data-id="${packageDetailsCount}" style="display: flex; gap: 15px; margin-bottom: 15px; padding: 15px; background: white; border-radius: 6px; border: 1px solid #e5e5e5;">
+            <div style="flex: 1;">
+                <label class="form-label">Feature Type</label>
+                <select class="form-control detail-type" style="font-size: 12px;">
+                    <option value="">Select Type</option>
+                    <option value="Accommodation" ${type === 'Accommodation' ? 'selected' : ''}>Accommodation</option>
+                    <option value="Meals" ${type === 'Meals' ? 'selected' : ''}>Meals</option>
+                    <option value="Transport" ${type === 'Transport' ? 'selected' : ''}>Transport</option>
+                    <option value="Activities" ${type === 'Activities' ? 'selected' : ''}>Activities</option>
+                    <option value="Guides" ${type === 'Guides' ? 'selected' : ''}>Guides</option>
+                    <option value="Other" ${type === 'Other' ? 'selected' : ''}>Other</option>
+                </select>
+            </div>
+            <div style="flex: 2;">
+                <label class="form-label">Description *</label>
+                <input type="text" class="form-control detail-description" value="${description}" placeholder="e.g., 3-star hotel, Breakfast included, etc." required>
+            </div>
+            <div style="flex: 1;">
+                <label class="form-label">Additional Price (₹)</label>
+                <input type="number" class="form-control detail-price" value="${price}" min="0" step="0.01" placeholder="0">
+            </div>
+            <div style="display: flex; align-items: end; padding-bottom: 8px;">
+                <button type="button" class="action-btn delete-btn" onclick="removePackageDetail(${packageDetailsCount})" style="background: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    `;
+    
+    container.insertAdjacentHTML('beforeend', detailHtml);
+}
+
+function removePackageDetail(id) {
+    const element = document.querySelector(`[data-id="${id}"]`);
+    if (element) {
+        element.remove();
+    }
+}
+
+// Initialize with one default detail when opening modal
+function initializePackageDetails() {
+    document.getElementById('packageDetailsContainer').innerHTML = '';
+    packageDetailsCount = 0;
+    addPackageDetail('Accommodation', 'Comfortable hotel stay', 0);
+}
+        // Close modal when clicking outside
+        document.getElementById('packageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePackageModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePackageModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
